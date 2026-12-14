@@ -19,6 +19,7 @@ export const EmojiReactionBar: React.FC<EmojiReactionBarProps> = ({
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
+  const pickerRef = useRef<HTMLDivElement>(null);
 
   const updatePos = () => {
     const el = btnRef.current;
@@ -39,7 +40,9 @@ export const EmojiReactionBar: React.FC<EmojiReactionBarProps> = ({
     if (!open) return;
     updatePos();
     const close = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (ref.current?.contains(t) || pickerRef.current?.contains(t)) return;
+      setOpen(false);
     };
     const onScrollOrResize = () => updatePos();
     document.addEventListener('mousedown', close);
@@ -92,6 +95,7 @@ export const EmojiReactionBar: React.FC<EmojiReactionBarProps> = ({
         pos &&
         createPortal(
           <div
+            ref={pickerRef}
             className="emoji-picker emoji-picker--fixed"
             style={{ top: pos.top, left: pos.left }}
             onClick={(e) => e.stopPropagation()}

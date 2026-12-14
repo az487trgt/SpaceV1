@@ -5,6 +5,7 @@ import {
   Heart,
   MessageCircle,
   MoreHorizontal,
+  Flag,
   Paperclip,
   Pencil,
   Send,
@@ -302,7 +303,7 @@ export const MilkyWayActivityView: React.FC<MilkyWayActivityViewProps> = ({
             aria-label="Report"
             title="Report"
           >
-            <MoreHorizontal size={16} strokeWidth={1.8} />
+            <Flag size={15} strokeWidth={1.8} />
           </button>
         </div>
       </div>
@@ -503,6 +504,7 @@ export const MilkyWayActivityView: React.FC<MilkyWayActivityViewProps> = ({
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <h3>Report activity</h3>
             <textarea
+              className="modal-input"
               value={reportReason}
               onChange={(e) => setReportReason(e.target.value)}
               placeholder="Why are you reporting this?"
