@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   BookOpen,
@@ -272,6 +272,26 @@ export const ActivitySpaceView: React.FC<ActivitySpaceViewProps> = ({
     nearBottomThreshold: 96,
     reducedMotion,
   });
+
+  const prevEditingFeedIdRef = useRef<string | null>(null);
+  const nearBottomFeedRef = useRef(isNearBottom);
+  nearBottomFeedRef.current = isNearBottom;
+
+  // Keep the viewport stable when the edit box collapses on save/cancel —
+  // the textarea is taller than the bubble, which otherwise scroll-jumps up.
+  useLayoutEffect(() => {
+    const prev = prevEditingFeedIdRef.current;
+    prevEditingFeedIdRef.current = editingFeedId;
+    if (!prev || editingFeedId) return;
+    const el = scrollRef.current;
+    if (!el) return;
+    if (nearBottomFeedRef.current) {
+      scrollToBottom(reducedMotion ? 'auto' : 'smooth');
+      return;
+    }
+    const row = el.querySelector(`[data-feed-id="${prev}"]`);
+    row?.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+  }, [editingFeedId, reducedMotion, scrollRef, scrollToBottom]);
 
   const getProfile = (id: string, name: string): Profile =>
     profiles.find((p) => p.id === id) ?? {
@@ -699,6 +719,7 @@ export const ActivitySpaceView: React.FC<ActivitySpaceViewProps> = ({
                   return (
                     <div
                       className={`message-row msg-enter ${isMine ? 'mine' : ''}`}
+                      data-feed-id={a.id}
                       key={a.id}
                     >
                       {!isMine && (
