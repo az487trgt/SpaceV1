@@ -96,6 +96,7 @@ import { useReducedMotion } from './hooks/useReducedMotion';
 import { formatCurrentClockTime } from './utils/time';
 import { pickToneForName } from './utils/thumbnail';
 import { hasMemberPermission, isSpaceOwner } from './utils/spacePermissions';
+import { openExternal } from './utils/external';
 import { AuthPanel, AuthScreenMode } from './components/AuthPanel';
 import { Avatar } from './components/Avatar';
 import { DotEmblem } from './components/DotEmblem';
@@ -2549,7 +2550,7 @@ export function App() {
                       onShareLink={() => showToast('Link copied')}
                       onOpenResource={(label, url) => {
                         if (url && /^https?:\/\//i.test(url)) {
-                          window.open(url, '_blank', 'noopener,noreferrer');
+                          void openExternal(url);
                         } else {
                           showToast(`Previewing ${label}`);
                         }

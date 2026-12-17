@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Default capability set for the main window. Core defaults only - no filesystem, shell, dialog, or HTTP plugin access.",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "opener:allow-open-url"]
 }

@@ -16,6 +16,7 @@ import { MilkyWayActivity, MilkyWayComment, MilkyWayMediaItem } from '../../type
 import { MemberTone } from '../../types/domain';
 import { Avatar } from '../../components/Avatar';
 import { formatIsoTimestamp, formatSmartTimestamp } from '../../utils/time';
+import { openExternal } from '../../utils/external';
 import {
   addMilkyWayComment,
   deleteMilkyWayComment,
@@ -347,7 +348,14 @@ export const MilkyWayActivityView: React.FC<MilkyWayActivityViewProps> = ({
                   ) : isVideo ? (
                     <video controls src={url} className="mw-video" />
                   ) : (
-                    <a href={url} target="_blank" rel="noreferrer" className="mw-file-link">
+                    <a
+                      href={url}
+                      className="mw-file-link"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        void openExternal(url);
+                      }}
+                    >
                       <Paperclip size={14} strokeWidth={1.8} />
                       <span>{m.name || 'Attachment'}</span>
                     </a>

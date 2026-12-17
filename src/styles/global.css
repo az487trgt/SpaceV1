@@ -11,6 +11,8 @@ html, body {
   min-width: 320px;
   background: var(--bg-deep);
   color: var(--text-primary);
+  touch-action: manipulation;
+  overflow-x: clip;
 }
 
 button, input, textarea, select { font: inherit; color: inherit; }
@@ -3030,3 +3032,36 @@ html {
 }
 .bubble--deleted { color: var(--steel-soft); font-style: italic; }
 .msg-action-btn.danger:hover { color: #e88; }
+
+/* -- Mobile / Android polish ---------------------------------- */
+@media (max-width: 640px) {
+  html { font-size: 15px; }
+  .page { padding: 14px 12px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 16px); }
+  .icon-btn { width: 40px; height: 40px; }
+  .small { padding: 9px 13px; font-size: 12px; }
+  .shelf-tabs { margin-bottom: 14px; }
+  .shelf-tabs button { padding: 10px 14px; font-size: 13px; }
+  .shelf-tabs button span:last-child { font-size: 11px; }
+  .record-card { padding: 12px 14px; }
+  .record-icon { width: 38px; height: 38px; }
+  .record-info b { font-size: 15px; }
+  .record-info p { font-size: 13px; margin-top: 4px; }
+  /* Requests rows: stack actions under info instead of overflowing width */
+  .request-row { flex-wrap: wrap; }
+  .request-info { flex: 1 1 100%; }
+  .request-actions { width: 100%; justify-content: flex-end; }
+  /* Shelf tabs: shrink to fit all four in one row, no scrolling */
+  .shelf-tabs { width: 100%; gap: 2px; padding: 3px; }
+  .shelf-tabs button {
+    flex: 1 1 0; min-width: 0; justify-content: center;
+    padding: 8px 4px; font-size: 11px; gap: 4px; white-space: nowrap;
+  }
+  .shelf-tabs button svg { display: none; }
+  .shelf-tabs button span:last-child { font-size: 9px; padding: 1px 4px; }
+  .requests-subtabs { overflow-x: auto; max-width: 100%; }
+  /* Feed composer sits flush above bottom nav — kill the double gap */
+  .page.feed-page { padding-bottom: env(safe-area-inset-bottom); }
+  .modal-backdrop { padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+  .crumb span { font-size: 15px; }
+  .section-head h1, .section-head h2 { font-size: 19px; }
+}

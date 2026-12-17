@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { MilkyWayFeedItem, MilkyWayMediaRef } from '../../types/milkyWay';
 import { formatSmartTimestamp } from '../../utils/time';
+import { openExternal } from '../../utils/external';
 import {
   fetchMilkyWayFeed,
   MilkyWayFeedCursor,
@@ -324,7 +325,7 @@ export const MilkyWayFeedColumn: React.FC<Props> = ({
 
   const openAttachment = (m: MilkyWayMediaRef) => {
     const url = milkyWayMediaUrl(m.storagePath);
-    if (url) window.open(url, '_blank', 'noopener,noreferrer');
+    if (url) void openExternal(url);
   };
 
   return (
